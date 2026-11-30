@@ -8,7 +8,7 @@
 
 **Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the full diff in one place.
 
-**Last synced with `dev`:** 2026-11-20, nightscout/Trio `dev` at `d37fe347e` (APP_DEV_VERSION 1.0.2.79)
+**Last synced with `dev`:** 2026-11-30, nightscout/Trio `dev` at `4660d98` (APP_DEV_VERSION 1.0.2.102)
 
 ## Applied patches
 
@@ -16,7 +16,6 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `omnipod-approx-reservoir` (Trio side) | Trio | [`feature/omnipod-approximate-reservoir`](https://github.com/ssabo/Trio/tree/feature/omnipod-approximate-reservoir) | `dev` | The home screen shows an estimated Omnipod reservoir level (`~145 U`) instead of `50+ U` | Not opened yet | Waits on OmnipodKit#217 | `omnipod-approx-reservoir` (OmnipodKit side) | The upstream Trio PR is merged into `dev` | Points `.gitmodules` at the ssabo/omnipodkit fork. Squash the commits before upstreaming; the first one adds an estimator that the second one removes. Fork PR, for viewing only: [ssabo/Trio#3](https://github.com/ssabo/Trio/pull/3) |
 | `omnipod-approx-reservoir` (OmnipodKit side) | OmnipodKit (submodule) | [`feat/approximate-reservoir-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-next-dev) | OmnipodKit `next-dev` @ `6fdf0e0` | Adds a pod fill amount setting and `OmniPumpManager.approximateReservoirLevel` | [loopandlearn/OmnipodKit#217](https://github.com/loopandlearn/OmnipodKit/pull/217) (base `next-dev`) | Open, in review | none | #217 is merged and Trio `dev` pins a commit that includes it | Pinned at `2ff767f`. Upstream `next-dev` has moved past `6fdf0e0` (`dc8b923`, with async PumpManagerDelegate and doseId changes), so #217 may need a rebase. Replaces [#213](https://github.com/loopandlearn/OmnipodKit/pull/213) (closed). |
-| `watch-running-preset` | Trio | [`claude/nifty-hamilton-fctxkb`](https://github.com/ssabo/Trio/tree/claude/nifty-hamilton-fctxkb) | `dev` @ `d37fe347e` | Watch: tapping the preset that's already running closes the sheet instead of opening a stuck screen | Not opened yet | Not opened yet | none | Merged upstream | Not built or tested yet. Fork PR, for viewing only: [ssabo/Trio#4](https://github.com/ssabo/Trio/pull/4) |
 
 ### Submodule overrides on my-dev
 
@@ -40,6 +39,7 @@ git submodule update --init --recursive
 
 | Branch | Why it was retired |
 |---|---|
+| ssabo/Trio `claude/nifty-hamilton-fctxkb` (`watch-running-preset`) | Landed upstream: [nightscout/Trio#1796](https://github.com/nightscout/Trio/pull/1796) was merged into `dev` on 2026-11-30. `my-dev` now gets it from `dev`. |
 | ssabo/omnipodkit `feat/approximate-reservoir` (`a144627`) | The OmnipodKit patch written against `dev`, then merged with `next-dev`. It's replaced by `feat/approximate-reservoir-next-dev`, which has the same feature code. Keep the branch for history and don't build from it. Its upstream PR, #213, is closed. |
 
 ## Why OmnipodKit doesn't need a dev branch and a next-dev branch
