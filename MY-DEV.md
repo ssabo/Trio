@@ -3,7 +3,7 @@
 `my-dev` is my personal build branch: a recent copy of [nightscout/Trio `dev`](https://github.com/nightscout/Trio/tree/dev) with the patches I'm testing or trying to upstream merged on top. I build and run it on my phone.
 
 - **Never open an upstream PR from this branch.** Each patch lives on its own branch, which is what gets upstreamed.
-- This file exists only on `my-dev`. Keep it out of patch branches.
+- This file and the `sync-my-dev` skill (`.claude/skills/sync-my-dev/`) exist only on `my-dev`. Keep them out of patch branches.
 - Submodule patches are tracked here too. Their repos have no copy of this file.
 
 **Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the full diff in one place.
@@ -61,6 +61,8 @@ Rule for submodule patches: **base the patch on whatever branch Trio `dev` pins 
 4. Add a row to the table above, and a submodule override row if needed.
 
 ## Merging a newer dev into my-dev
+
+In Claude Code, the `sync-my-dev` skill (`/sync-my-dev`) does the basic version of this: it merges `dev`, retires patches that landed upstream, and updates **Last synced**. It doesn't update patch branches or submodule patch pins. It reports when those need work.
 
 `rerere` is enabled in this clone (`git config rerere.enabled true`), so a conflict resolved once is reused on later merges.
 
