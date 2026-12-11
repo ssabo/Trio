@@ -8,14 +8,14 @@
 
 **Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the full diff in one place.
 
-**Last synced with `dev`:** 2026-11-30, nightscout/Trio `dev` at `4660d98` (APP_DEV_VERSION 1.0.2.102)
+**Last synced with `dev`:** 2026-12-10, nightscout/Trio `dev` at `a4158d8` (APP_DEV_VERSION 1.0.2.127)
 
 ## Applied patches
 
 | ID | Repo | Patch branch (in my fork) | Base | What it does | Upstream PR | Upstream status | Depends on | Drop when | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | `omnipod-approx-reservoir` (Trio side) | Trio | [`feature/omnipod-approximate-reservoir`](https://github.com/ssabo/Trio/tree/feature/omnipod-approximate-reservoir) | `dev` | The home screen shows an estimated Omnipod reservoir level (`~145 U`) instead of `50+ U` | Not opened yet | Waits on OmnipodKit#217 | `omnipod-approx-reservoir` (OmnipodKit side) | The upstream Trio PR is merged into `dev` | Points `.gitmodules` at the ssabo/omnipodkit fork. Squash the commits before upstreaming; the first one adds an estimator that the second one removes. Fork PR, for viewing only: [ssabo/Trio#3](https://github.com/ssabo/Trio/pull/3) |
-| `omnipod-approx-reservoir` (OmnipodKit side) | OmnipodKit (submodule) | [`feat/approximate-reservoir-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-next-dev) | OmnipodKit `next-dev` @ `6fdf0e0` | Adds a pod fill amount setting and `OmniPumpManager.approximateReservoirLevel` | [loopandlearn/OmnipodKit#217](https://github.com/loopandlearn/OmnipodKit/pull/217) (base `next-dev`) | Open, in review | none | #217 is merged and Trio `dev` pins a commit that includes it | Pinned at `2ff767f`. Upstream `next-dev` has moved past `6fdf0e0` (`dc8b923`, with async PumpManagerDelegate and doseId changes), so #217 may need a rebase. Replaces [#213](https://github.com/loopandlearn/OmnipodKit/pull/213) (closed). |
+| `omnipod-approx-reservoir` (OmnipodKit side) | OmnipodKit (submodule) | Upstream PR: [`feat/approximate-reservoir-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-next-dev)<br>My build: [`feat/approximate-reservoir-trio-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-trio-next-dev) | Upstream PR: `next-dev` @ `f5c3a15`<br>My build: `trio-next-dev` @ `4aee9d3` | Adds a pod fill amount setting and `OmniPumpManager.approximateReservoirLevel` | [loopandlearn/OmnipodKit#217](https://github.com/loopandlearn/OmnipodKit/pull/217) (base `next-dev`) | Open. Changes suggested 2026-12-05. Conflicts with `next-dev` as of 2026-12-10 | none | #217 is merged and Trio `dev` pins a commit that includes it | `my-dev` pins `acb1a3f`, which is `2ff767f` (#217) merged onto `dev`'s pin. #217 conflicts in `OmniSettingsViewModel.swift` and `OmniReservoirView.swift`. Replaces [#213](https://github.com/loopandlearn/OmnipodKit/pull/213) (closed). |
 
 ### Submodule overrides on my-dev
 
@@ -23,7 +23,7 @@ These are the submodules that `my-dev` points somewhere other than `dev` does. E
 
 | Submodule | `dev` uses | `my-dev` uses | For patch |
 |---|---|---|---|
-| OmnipodKit | `loopandlearn/OmnipodKit`, `next-dev` @ `6fdf0e0` | `ssabo/omnipodkit`, `feat/approximate-reservoir-next-dev` @ `2ff767f` | `omnipod-approx-reservoir` |
+| OmnipodKit | `loopandlearn/OmnipodKit`, `trio-next-dev` @ `4aee9d3` | `ssabo/omnipodkit`, `feat/approximate-reservoir-trio-next-dev` @ `acb1a3f` | `omnipod-approx-reservoir` |
 
 After checking out `my-dev`, or after a merge that changes `.gitmodules`, run these so the submodule uses the fork's URL:
 
@@ -42,11 +42,14 @@ git submodule update --init --recursive
 | ssabo/Trio `claude/nifty-hamilton-fctxkb` (`watch-running-preset`) | Landed upstream: [nightscout/Trio#1796](https://github.com/nightscout/Trio/pull/1796) was merged into `dev` on 2026-11-30. `my-dev` now gets it from `dev`. |
 | ssabo/omnipodkit `feat/approximate-reservoir` (`a144627`) | The OmnipodKit patch written against `dev`, then merged with `next-dev`. It's replaced by `feat/approximate-reservoir-next-dev`, which has the same feature code. Keep the branch for history and don't build from it. Its upstream PR, #213, is closed. |
 
-## Why OmnipodKit doesn't need a dev branch and a next-dev branch
+## Why OmnipodKit has two patch branches
 
-Trio `dev` already pins OmnipodKit **`next-dev`**, not OmnipodKit `dev`, and `.gitmodules` says `branch = next-dev`. The upstream PR (#217) targets `next-dev`, so one branch, `feat/approximate-reservoir-next-dev`, covers both my build and upstreaming.
+Trio `dev` pins OmnipodKit **`trio-next-dev`**, but the upstream PR (#217) targets **`next-dev`**. The two have diverged: `trio-next-dev` has commits that aren't on `next-dev`. Merging `dev`'s pin into the #217 branch would add those commits to the upstream PR, so there are two branches:
 
-Rule for submodule patches: **base the patch on whatever branch Trio `dev` pins for that submodule.** That's usually `next-dev` or `trio-next-dev` for the loopandlearn kits, and matches what upstream wants. A second "personal" branch is only needed if Trio `dev` pins a commit that the upstream PR's base doesn't contain.
+- **`feat/approximate-reservoir-next-dev`** is the source of truth and the #217 branch. Make every change to the patch here.
+- **`feat/approximate-reservoir-trio-next-dev`** is only for my builds. It's `dev`'s pin with the #217 branch merged in. Never open an upstream PR from it, and don't edit the patch there.
+
+Rule for submodule patches: base the patch on the branch upstream wants. Add a build branch only when Trio `dev` pins a commit that the upstream PR's base doesn't contain.
 
 ## Adding a patch
 
@@ -74,8 +77,8 @@ In Claude Code, the `sync-my-dev` skill (`/sync-my-dev`) does the basic version 
 
 2. **Update the patch branches first**, so they stay upstreamable and conflicts are solved where they belong. For each Trio patch branch, run `git merge upstream/dev`, or rebase if no one else has the branch and the upstream PR isn't open yet.
 3. **Check whether `dev` moved a submodule that has a patch.** Run `git diff <last synced sha> upstream/dev -- .gitmodules OmnipodKit`. If `dev` now pins a newer OmnipodKit commit `X`:
-   - In `OmnipodKit`, bring the patch branch up to `X`. Rebase it if the upstream PR is still being reworked, otherwise merge `X` into it. Push it to the fork, which also updates #217.
-   - On the Trio patch branch, pin the new patch commit, and keep the fork URL in `.gitmodules`.
+   - In `OmnipodKit`, on the build branch `feat/approximate-reservoir-trio-next-dev`, merge `X`, then merge `feat/approximate-reservoir-next-dev` if #217 has changed. Push it to the fork. Don't merge `X` into the #217 branch.
+   - On `my-dev`, pin the new build branch commit, and keep the fork URL in `.gitmodules`.
 4. Merge into `my-dev`:
 
    ```bash
