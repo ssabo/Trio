@@ -62,8 +62,9 @@ require_clean() {
             [ "$(git -C "$repo" rev-parse HEAD)" = "$pin" ] ||
                 die "$repo isn't at its pinned commit. Run: git submodule sync --recursive && git submodule update --init --recursive"
         fi
-        # Edits to the patches and the tracker themselves are fine.
-        [ -z "$(git -C "$repo" status --porcelain --ignore-submodules=all -- . \
+        # Edits to the patches and the tracker themselves are fine, and so are untracked
+        # files: git apply refuses by itself if one is in the way.
+        [ -z "$(git -C "$repo" status --porcelain --untracked-files=no --ignore-submodules=all -- . \
             ':(top,exclude)patches' ':(top,exclude)MY-DEV.md')" ] ||
             die "$repo has uncommitted changes. Patches only go on a clean checkout (already applied? try: unapply)."
     done
