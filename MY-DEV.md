@@ -8,7 +8,7 @@
 
 **Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the full diff in one place.
 
-**Last synced with `dev`:** 2026-12-10, nightscout/Trio `dev` at `a4158d8` (APP_DEV_VERSION 1.0.2.127)
+**Last synced with `dev`:** 2026-12-22, nightscout/Trio `dev` at `e1732d8` (APP_DEV_VERSION 1.1.0.5)
 
 ## Applied patches
 
