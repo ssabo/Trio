@@ -1,0 +1,1094 @@
+Repo: OmnipodKit
+Base: 4aee9d373be6ebf343102e67313067b118b213e9
+Head: 28142230f0d5875a9a4f5f2ecd4bab8c21191908 (28142230f0d5875a9a4f5f2ecd4bab8c21191908)
+
+diff --git a/OmnipodKit/Localization/Localizable.xcstrings b/OmnipodKit/Localization/Localizable.xcstrings
+index 250dca7955ef9e7baf8f9fad5437dbcd7531f59e..bda31c6ff3571684c2b434244816a4a66168b6eb 100644
+--- a/OmnipodKit/Localization/Localizable.xcstrings
++++ b/OmnipodKit/Localization/Localizable.xcstrings
+@@ -5631,6 +5631,10 @@
+         }
+       }
+     },
++    "%1$@ U" : {
++      "comment" : "Format string for a reservoir fill amount (1: number of units)",
++      "extractionState" : "manual"
++    },
+     "%1$@ units remaining at %2$@" : {
+       "comment" : "Accessibility format string for (1: localized volume)(2: time)",
+       "extractionState" : "manual",
+@@ -7164,6 +7168,14 @@
+         }
+       }
+     },
++    "About %1$@" : {
++      "comment" : "Accessibility format string for approximate reservoir level (1: approximate reservoir level with units)",
++      "extractionState" : "manual"
++    },
++    "About %1$@ units remaining at %2$@" : {
++      "comment" : "Accessibility format string for approximate reservoir volume (1: localized volume)(2: time)",
++      "extractionState" : "manual"
++    },
+     "Access Omnipod Screen" : {
+       "comment" : "Button title to access Omnipod screen if waiting for recovery from uncertain comms",
+       "extractionState" : "manual",
+@@ -17401,6 +17413,10 @@
+         }
+       }
+     },
++    "Current Pod" : {
++      "comment" : "Label for the current Pod reservoir fill amount row",
++      "extractionState" : "manual"
++    },
+     "Current Pod Alerts" : {
+       "comment" : "Title for Current Pod Alerts section",
+       "extractionState" : "manual",
+@@ -17563,6 +17579,10 @@
+         }
+       }
+     },
++    "Current Pod Fill Amount" : {
++      "comment" : "Title for the current Pod reservoir fill amount picker",
++      "extractionState" : "manual"
++    },
+     "Current Reminders configured for the active Pod." : {
+       "comment" : "Footer text for Current Pod Alerts section",
+       "extractionState" : "manual",
+@@ -19021,6 +19041,10 @@
+         }
+       }
+     },
++    "Default Fill Amount" : {
++      "comment" : "Label for the default reservoir fill amount row\nTitle for the default reservoir fill amount picker",
++      "extractionState" : "manual"
++    },
+     "Delete saved certificate" : {
+       "comment" : "Confirm destructive delete action",
+       "localizations" : {
+@@ -26071,6 +26095,10 @@
+         }
+       }
+     },
++    "Fill amount for the current Pod." : {
++      "comment" : "Footer text for the current Pod reservoir fill amount row",
++      "extractionState" : "manual"
++    },
+     "Finish deactivation" : {
+       "comment" : "Settings page link description when next lifecycle action is to finish deactivation",
+       "extractionState" : "manual",
+@@ -39791,7 +39819,7 @@
+       }
+     },
+     "Not set" : {
+-      "comment" : "A label displayed when a date picker is not set.",
++      "comment" : "Accessibility text when no reservoir fill amount is set\nA label displayed when a date picker is not set.",
+       "extractionState" : "manual",
+       "localizations" : {
+         "ar" : {
+@@ -58373,6 +58401,14 @@
+         }
+       }
+     },
++    "Reservoir Fill Amount" : {
++      "comment" : "Label for reservoir fill amount row on SetupCompleteView\nText for Reservoir Fill Amount navigation link\nnavigation title for reservoir fill amount settings",
++      "extractionState" : "manual"
++    },
++    "Reservoir fill amounts are optional. They let an approximate reservoir level be shown until the reservoir drops to 50 U and the Pod starts reporting the amount. Approximate levels are for display only and are never used for dosing or alerts." : {
++      "comment" : "Description text for the reservoir fill amounts",
++      "extractionState" : "manual"
++    },
+     "Resolving app identity…" : {
+       "comment" : "O5 fetch progress: team id / bundle id",
+       "localizations" : {
+@@ -60238,7 +60274,7 @@
+       }
+     },
+     "Save" : {
+-      "comment" : "button title for saving confidence reminder\nbutton title for saving low reservoir alert value\nbutton title for saving scheduled reminder\nbutton title for saving silence pod preference",
++      "comment" : "button title for saving confidence reminder\nbutton title for saving low reservoir alert value\nbutton title for saving scheduled reminder\nbutton title for saving silence pod preference\nbutton title for saving the reservoir fill amount",
+       "extractionState" : "manual",
+       "localizations" : {
+         "ar" : {
+@@ -62019,6 +62055,14 @@
+         }
+       }
+     },
++    "Set the amount of insulin the current Pod was filled with, to show an approximate reservoir level while the Pod reads 50+ U.\n\nChoose — to show 50+ U." : {
++      "comment" : "Description text for the current Pod reservoir fill amount picker",
++      "extractionState" : "manual"
++    },
++    "Set the amount of insulin you usually fill a new Pod with. It is configured for each Pod you pair, to show an approximate reservoir level while the Pod reads 50+ U.\n\nChoose — to show 50+ U." : {
++      "comment" : "Description text for the default reservoir fill amount picker",
++      "extractionState" : "manual"
++    },
+     "Setup cancelled." : {
+       "comment" : "O5 fetch: user dismissed the setup token prompt",
+       "localizations" : {
+@@ -68339,6 +68383,10 @@
+         }
+       }
+     },
++    "The default fill amount to configure when pairing a new Pod." : {
++      "comment" : "Footer text for the default reservoir fill amount row",
++      "extractionState" : "manual"
++    },
+     "The default number of hours advance notice to configure when pairing a new Pod." : {
+       "comment" : "Footer text for the Expiration Reminder Default row",
+       "extractionState" : "manual",
+@@ -79131,6 +79179,14 @@
+           }
+         }
+       }
++    },
++    "~%1$@" : {
++      "comment" : "Format string for approximate reservoir level while the pod reads 50+ U. (1: approximate reservoir level with units)",
++      "extractionState" : "manual"
++    },
++    "~%@U" : {
++      "comment" : "Format string for approximate reservoir volume while the pod reads 50+ U. (1: The localized volume)",
++      "extractionState" : "manual"
+     }
+   },
+   "version" : "1.1"
+diff --git a/OmnipodKit/OmniTests/ReservoirEstimateTests.swift b/OmnipodKit/OmniTests/ReservoirEstimateTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc4f27db9a092acd723ffe21b210bb56dc5cfc81
+--- /dev/null
++++ b/OmnipodKit/OmniTests/ReservoirEstimateTests.swift
+@@ -0,0 +1,166 @@
++//
++//  ReservoirEstimateTests.swift
++//  OmniTests
++//
++//  Copyright © 2026 LoopKit Authors. All rights reserved.
++//
++
++import XCTest
++@testable import OmnipodKit
++
++class ReservoirEstimateTests: XCTestCase {
++
++    private let aboveThreshold = Pod.reservoirLevelAboveThresholdMagicNumber
++
++    // MARK: - ReservoirEstimate
++
++    func testApproximatesFillAmountMinusInsulinDispensed() {
++        let estimate = ReservoirEstimate.approximateUnitsRemaining(fillAmount: 200, reservoirLevel: aboveThreshold, insulinDispensed: 4.95)
++        XCTAssertEqual(estimate, 195)
++    }
++
++    func testRoundsDownToWholeUnits() {
++        let estimate = ReservoirEstimate.approximateUnitsRemaining(fillAmount: 150, reservoirLevel: aboveThreshold, insulinDispensed: 20.05)
++        XCTAssertEqual(estimate, 129)
++    }
++
++    func testFloatingPointErrorDoesNotDropAUnit() {
++        // 30.000000000000004 would otherwise leave 69.999... and round down to 69
++        let estimate = ReservoirEstimate.approximateUnitsRemaining(fillAmount: 100, reservoirLevel: aboveThreshold, insulinDispensed: 30.0.nextUp)
++        XCTAssertEqual(estimate, 70)
++    }
++
++    func testNoApproximationWithoutFillAmount() {
++        XCTAssertNil(ReservoirEstimate.approximateUnitsRemaining(fillAmount: nil, reservoirLevel: aboveThreshold, insulinDispensed: 10))
++    }
++
++    func testNoApproximationBeforeDeliveryIsReported() {
++        XCTAssertNil(ReservoirEstimate.approximateUnitsRemaining(fillAmount: 200, reservoirLevel: nil, insulinDispensed: nil))
++    }
++
++    func testPodReadingWinsAtOrBelowFiftyUnits() {
++        for level in [50.0, 49.95, 12.3, 0] {
++            XCTAssertNil(ReservoirEstimate.approximateUnitsRemaining(fillAmount: 200, reservoirLevel: level, insulinDispensed: 10), "level \(level)")
++        }
++    }
++
++    func testFallsBackWhenApproximationContradictsPod() {
++        // filled 200 U, so these leave 50 U or less, yet the pod still reads 50+ U
++        for dispensed in [150.0, 160.0, 199.0] {
++            XCTAssertNil(ReservoirEstimate.approximateUnitsRemaining(fillAmount: 200, reservoirLevel: aboveThreshold, insulinDispensed: dispensed), "dispensed \(dispensed)")
++        }
++    }
++
++    func testLowestApproximationIsFiftyOneUnits() {
++        let estimate = ReservoirEstimate.approximateUnitsRemaining(fillAmount: 200, reservoirLevel: aboveThreshold, insulinDispensed: 149)
++        XCTAssertEqual(estimate, 51)
++    }
++
++    func testAllowedFillAmounts() {
++        XCTAssertEqual(ReservoirEstimate.allowedFillAmounts.first, 85)
++        XCTAssertEqual(ReservoirEstimate.allowedFillAmounts.last, 200)
++        XCTAssertEqual(ReservoirEstimate.allowedFillAmounts.count, 24)
++    }
++
++    // MARK: - PodState
++
++    func testTotalInsulinDispensedIsNilBeforeFirstStatus() {
++        XCTAssertNil(makePodState().totalInsulinDispensed)
++    }
++
++    func testTotalInsulinDispensedIncludesSetupUnits() {
++        var podState = makePodState()
++        podState.updateFromStatusResponse(statusResponse(insulinDelivered: 42.5))
++
++        // delivered excludes the setup units, the total dispensed counts them
++        XCTAssertEqual(42.5 - 3.15, podState.lastInsulinMeasurements!.delivered, accuracy: 0.001)
++        XCTAssertEqual(42.5, podState.totalInsulinDispensed!, accuracy: 0.001)
++    }
++
++    // MARK: - OmniPumpManagerState
++
++    func testStateApproximatesFromCurrentPodFillAmount() {
++        var podState = makePodState()
++        podState.setupProgress = .completed
++        podState.updateFromStatusResponse(statusResponse(insulinDelivered: 54.95))
++
++        var state = makeState(podState: podState)
++        XCTAssertNil(state.approximateReservoirLevel)
++
++        state.reservoirFillAmount = 180
++        XCTAssertEqual(state.approximateReservoirLevel, 125)
++
++        // the default only applies to the next pod
++        state.reservoirFillAmount = nil
++        state.defaultReservoirFillAmount = 200
++        XCTAssertNil(state.approximateReservoirLevel)
++    }
++
++    func testStateDoesNotApproximateDuringPodSetup() {
++        var podState = makePodState()
++        podState.updateFromStatusResponse(statusResponse(insulinDelivered: 2.6))
++
++        var state = makeState(podState: podState)
++        state.reservoirFillAmount = 200
++        XCTAssertNil(state.approximateReservoirLevel)
++    }
++
++    func testStateDoesNotApproximateForFaultedPod() throws {
++        var podState = makePodState()
++        podState.setupProgress = .completed
++        podState.updateFromStatusResponse(statusResponse(insulinDelivered: 54.95))
++        podState.fault = try DetailedStatus(encodedData: Data(hexadecimalString: "020f0000000900345c000103ff0001000005ae056029")!)
++
++        var state = makeState(podState: podState)
++        state.reservoirFillAmount = 180
++        XCTAssertNil(state.approximateReservoirLevel)
++    }
++
++    func testFillAmountsArePersisted() {
++        var state = makeState(podState: nil)
++        state.reservoirFillAmount = 150
++        state.defaultReservoirFillAmount = 180
++
++        let restored = OmniPumpManagerState(rawValue: state.rawValue)
++        XCTAssertEqual(restored?.reservoirFillAmount, 150)
++        XCTAssertEqual(restored?.defaultReservoirFillAmount, 180)
++
++        let restoredUnset = OmniPumpManagerState(rawValue: makeState(podState: nil).rawValue)
++        XCTAssertNotNil(restoredUnset)
++        XCTAssertNil(restoredUnset?.reservoirFillAmount)
++        XCTAssertNil(restoredUnset?.defaultReservoirFillAmount)
++    }
++
++    // MARK: - Helpers
++
++    private func makePodState() -> PodState {
++        return PodState(address: 0x17f4f6, firmwareVersion: "4.10.0", iFirmwareVersion: "1.4.0", lotNo: 43620, lotSeq: 560313, insulinType: .novolog, podType: dashType, setupUnitsDelivered: 3.15)
++    }
++
++    private func statusResponse(insulinDelivered: Double) -> StatusResponse {
++        return StatusResponse(
++            deliveryStatus: .scheduledBasal,
++            podProgressStatus: .aboveFiftyUnits,
++            timeActive: .hours(20),
++            reservoirLevel: aboveThreshold,
++            insulinDelivered: insulinDelivered,
++            bolusNotDelivered: 0,
++            lastProgrammingMessageSeqNum: 5,
++            alerts: AlertSet(slots: []))
++    }
++
++    private func makeState(podState: PodState?) -> OmniPumpManagerState {
++        let basalSchedule = BasalSchedule(entries: [BasalScheduleEntry(rate: 1.0, startTime: 0, podType: dashType)])
++        return OmniPumpManagerState(
++            isOnboarded: true,
++            podState: podState,
++            timeZone: TimeZone(identifier: "America/Los_Angeles")!,
++            basalSchedule: basalSchedule,
++            maxBasalRateUnitsPerHour: 5,
++            maxBolusUnits: 10,
++            insulinType: .novolog,
++            podType: dashType,
++            podKeepAlive: .disabled
++        )
++    }
++}
+diff --git a/OmnipodKit/OmnipodKit/OmnipodCommon/ReservoirEstimate.swift b/OmnipodKit/OmnipodKit/OmnipodCommon/ReservoirEstimate.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e8abb69bebe8bdc04ad8747efd5f87a63c625c79
+--- /dev/null
++++ b/OmnipodKit/OmnipodKit/OmnipodCommon/ReservoirEstimate.swift
+@@ -0,0 +1,61 @@
++//
++//  ReservoirEstimate.swift
++//  OmnipodKit
++//
++//  Copyright © 2026 LoopKit Authors. All rights reserved.
++//
++
++import Foundation
++
++/// Approximates the insulin left in a pod while the pod only reports 50+ U.
++///
++/// A pod doesn't measure its reservoir. It detects when `Pod.maximumReservoirReading` (50 U) remain,
++/// and from then on reports its own calculated amount. Before that, the amount left can be approximated from what the user filled the pod with,
++/// minus everything the pod has dispensed since activation (including prime and cannula insertion).
++///
++/// The approximation is for display only. It is never reported as a reservoir reading,
++/// since reservoir readings can be turned into insulin delivery by the app's dose store.
++enum ReservoirEstimate {
++    /// Pods need at least this much insulin to be filled
++    static let minimumFillAmount: Double = 85
++
++    /// Pods hold at most this much insulin
++    static let maximumFillAmount: Double = Pod.reservoirCapacity
++
++    /// Step between the fill amounts offered in settings
++    static let fillAmountStep = 5
++
++    /// The fill amounts offered in settings, in units
++    static let allowedFillAmounts = Array(stride(from: Int(minimumFillAmount), through: Int(maximumFillAmount), by: fillAmountStep))
++
++    /// The approximate units remaining, rounded down to whole units, or nil when the
++    /// pod's own reading should be shown instead.
++    ///
++    /// Returns nil when no fill amount is set, when the pod has not reported its delivery yet,
++    /// when the pod reports 50 U or less, and when the approximation is not above 50 U
++    /// although the pod still reads 50+ U (the fill amount was set too low).
++    ///
++    /// - Parameters:
++    ///   - fillAmount: Units the pod was filled with, nil when no fill amount is set.
++    ///   - reservoirLevel: Reservoir level from the pod's last status, nil when not yet known.
++    ///   - insulinDispensed: Units the pod has dispensed since activation, nil when not yet known.
++    static func approximateUnitsRemaining(fillAmount: Double?, reservoirLevel: Double?, insulinDispensed: Double?) -> Double? {
++        guard let fillAmount, let insulinDispensed else {
++            return nil
++        }
++
++        // Once the pod reports an amount, its reading always wins.
++        if let reservoirLevel, reservoirLevel <= Pod.maximumReservoirReading {
++            return nil
++        }
++
++        // Deliveries are whole 0.05 U pulses, so the small offset only absorbs
++        // floating point error without moving a real value across a whole unit.
++        let wholeUnits = (fillAmount - insulinDispensed + 0.001).rounded(.down)
++
++        guard wholeUnits > Pod.maximumReservoirReading else {
++            return nil
++        }
++        return wholeUnits
++    }
++}
+diff --git a/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManager.swift b/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManager.swift
+index 6f77ddc63d75002d857f631864cf18319fa59122..54dded7f727611e23217dbfa570a588aa1634953 100644
+--- a/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManager.swift
++++ b/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManager.swift
+@@ -258,8 +258,10 @@ public class OmniPumpManager: RileyLinkPumpManager {
+             }
+         }
+ 
+-        /// Notify podState observers of any podState or silencePod state changes
+-        if oldValue.podState != newValue.podState || oldValue.silencePod != newValue.silencePod {
++        /// Notify podState observers of any podState, silencePod or reservoirFillAmount state changes
++        if oldValue.podState != newValue.podState || oldValue.silencePod != newValue.silencePod ||
++            oldValue.reservoirFillAmount != newValue.reservoirFillAmount
++        {
+             podStateObservers.forEach { (observer) in
+                 observer.podStateDidUpdate(newValue.podState)
+             }
+@@ -880,6 +882,40 @@ extension OmniPumpManager {
+         }
+     }
+ 
++    // Units the current pod was filled with, nil when not set
++    var reservoirFillAmount: Double? {
++        set {
++            setState { (state) in
++                state.reservoirFillAmount = newValue
++            }
++            log.default("Set Reservoir Fill Amount for current pod to %{public}@", String(describing: newValue))
++        }
++        get {
++            state.reservoirFillAmount
++        }
++    }
++
++    // Fill amount to use when pairing a new pod, nil to not approximate the reservoir level
++    var defaultReservoirFillAmount: Double? {
++        set {
++            setState { (state) in
++                state.defaultReservoirFillAmount = newValue
++            }
++            log.default("Set Default Reservoir Fill Amount to %{public}@", String(describing: newValue))
++        }
++        get {
++            state.defaultReservoirFillAmount
++        }
++    }
++
++    /// Approximate insulin left in the pod while it reads 50+ U, from the fill amount set for the
++    /// current pod. Nil when no fill amount is set or the pod's own reading applies.
++    /// For display only: it is never reported as a reservoir reading.
++    // XXX needs be declared public with the current Trio implementation
++    public var approximateReservoirLevel: Double? {
++        return state.approximateReservoirLevel
++    }
++
+     var podAttachmentConfirmed: Bool {
+         set {
+             setState { (state) in
+@@ -1155,6 +1191,7 @@ extension OmniPumpManager {
+             // Reset other miscellaneous state variables that are actually per pod
+             state.podAttachmentConfirmed = false
+             state.acknowledgedTimeOffsetAlert = false
++            state.reservoirFillAmount = nil
+         }
+     }
+ 
+@@ -1596,6 +1633,10 @@ extension OmniPumpManager {
+ 
+             state.scheduledExpirationReminderOffset = state.defaultExpirationReminderOffset
+             state.lowReservoirReminderValue = state.defaultLowReservoirReminderValue
++            // Only for a new pod, so a retried insertion doesn't overwrite a fill amount already set
++            if podState.setupProgress.needsCannulaInsertion {
++                state.reservoirFillAmount = state.defaultReservoirFillAmount
++            }
+ 
+             if let silencePodEnd = state.silencePodEnd, silencePodEnd <= Date() {
+                 /// The silencePodEnd time has been reached before we are about to the
+diff --git a/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManagerState.swift b/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManagerState.swift
+index 9468c92ae1a2bcc2a4e40bfbbf85b80c8c8222f2..a5763655603af74fb92f4dd9169d07646507440c 100644
+--- a/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManagerState.swift
++++ b/OmnipodKit/OmnipodKit/PumpManager/OmniPumpManagerState.swift
+@@ -47,6 +47,13 @@ public struct OmniPumpManagerState: RawRepresentable, Equatable {
+ 
+     var defaultLowReservoirReminderValue: Double
+ 
++    // Units the current pod was filled with, used to approximate its reservoir level while it reads 50+ U.
++    // Nil when not set. Copied from defaultReservoirFillAmount when pairing a new pod.
++    var reservoirFillAmount: Double?
++
++    // Fill amount to use when pairing a new pod, nil to not approximate the reservoir level
++    var defaultReservoirFillAmount: Double?
++
+     var podAttachmentConfirmed: Bool
+ 
+     public internal(set) var activeAlerts: Set<PumpManagerAlert>
+@@ -80,6 +87,19 @@ public struct OmniPumpManagerState: RawRepresentable, Equatable {
+         return ReservoirLevel(rawValue: level)
+     }
+ 
++    // Approximate insulin left in the current pod while it reads 50+ U, from its fill amount
++    var approximateReservoirLevel: Double? {
++        // a faulted pod no longer delivers, so its remaining insulin no longer matters
++        guard let podState, podState.isActive else {
++            return nil
++        }
++        return ReservoirEstimate.approximateUnitsRemaining(
++            fillAmount: reservoirFillAmount,
++            reservoirLevel: podState.lastInsulinMeasurements?.reservoirLevel,
++            insulinDispensed: podState.totalInsulinDispensed
++        )
++    }
++
+     var podType: PodType
+ 
+     // Only settable for BLE pod types
+@@ -330,6 +350,10 @@ public struct OmniPumpManagerState: RawRepresentable, Equatable {
+ 
+         self.defaultLowReservoirReminderValue = rawValue["defaultLowReservoirReminderValue"] as? Double ?? self.lowReservoirReminderValue
+ 
++        self.reservoirFillAmount = rawValue["reservoirFillAmount"] as? Double
++
++        self.defaultReservoirFillAmount = rawValue["defaultReservoirFillAmount"] as? Double
++
+         self.podAttachmentConfirmed = rawValue["podAttachmentConfirmed"] as? Bool ?? false
+ 
+         self.initialConfigurationCompleted = rawValue["initialConfigurationCompleted"] as? Bool ?? true
+@@ -402,6 +426,8 @@ public struct OmniPumpManagerState: RawRepresentable, Equatable {
+         value["defaultExpirationReminderOffset"] = defaultExpirationReminderOffset
+         value["lowReservoirReminderValue"] = lowReservoirReminderValue
+         value["defaultLowReservoirReminderValue"] = defaultLowReservoirReminderValue
++        value["reservoirFillAmount"] = reservoirFillAmount
++        value["defaultReservoirFillAmount"] = defaultReservoirFillAmount
+         value["lastPumpDataReportDate"] = lastPumpDataReportDate
+         value["silencePodEnd"] = silencePodEnd
+         value["previousPodState"] = previousPodState?.rawValue
+@@ -453,6 +479,8 @@ extension OmniPumpManagerState: CustomDebugStringConvertible {
+             "* defaultExpirationReminderOffset: \(defaultExpirationReminderOffset.timeIntervalStr)",
+             "* lowReservoirReminderValue: \(lowReservoirReminderValue)",
+             "* defaultLowReservoirReminderValue: \(defaultLowReservoirReminderValue)",
++            "* reservoirFillAmount: \(optionalString(reservoirFillAmount))",
++            "* defaultReservoirFillAmount: \(optionalString(defaultReservoirFillAmount))",
+             "* podAttachmentConfirmed: \(podAttachmentConfirmed)",
+             "* activeAlerts: \(activeAlerts)",
+             "* alertsWithPendingAcknowledgment: \(alertsWithPendingAcknowledgment)",
+diff --git a/OmnipodKit/OmnipodKit/PumpManager/PodState.swift b/OmnipodKit/OmnipodKit/PumpManager/PodState.swift
+index 931ec6869c418d328458bf2a9274765723e990a7..9c268900784053e9ee1fd23afee273485deabcb8 100644
+--- a/OmnipodKit/OmnipodKit/PumpManager/PodState.swift
++++ b/OmnipodKit/OmnipodKit/PumpManager/PodState.swift
+@@ -227,6 +227,17 @@ public struct PodState: RawRepresentable, Equatable, CustomDebugStringConvertibl
+         return fault != nil || setupProgress == .activationTimeout || setupProgress == .podIncompatible
+     }
+ 
++    /// Total insulin the pod has dispensed from its reservoir since activation: everything
++    /// it has delivered plus the prime and cannula insertion boluses. Nil until the pod
++    /// has reported its insulin delivery.
++    var totalInsulinDispensed: Double? {
++        guard let delivered = lastInsulinMeasurements?.delivered else {
++            return nil
++        }
++        let setupUnits = setupUnitsDelivered ?? Pod.primeUnits + Pod.cannulaInsertionUnits + Pod.cannulaInsertionUnitsExtra
++        return setupUnits + delivered
++    }
++
+     /// Does this pod have no silent beep type available (is noBeepNonCancel non-silent)?
+     /// So far this has only been found in the newer the Omnipod 5 "black dot" pods
+     /// which have had firmware verision starting with "12.0". Assume later firmware
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/OmniHUDProvider.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/OmniHUDProvider.swift
+index 1900a5a05ef1b70f19e7a6a41de67f8b70108b95..ea05eda49d329f5225cfcaa38a504622e4f4ff7d 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/OmniHUDProvider.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/OmniHUDProvider.swift
+@@ -76,6 +76,10 @@ internal class OmniHUDProvider: NSObject, HUDProvider {
+             rawValue["reservoirLevel"] = reservoirLevel.rawValue
+         }
+ 
++        if let approximateReservoirLevel = pumpManager.approximateReservoirLevel {
++            rawValue["approximateReservoirLevel"] = approximateReservoirLevel
++        }
++
+         if let reservoirLevelHighlightState = pumpManager.reservoirLevelHighlightState {
+             rawValue["reservoirLevelHighlightState"] = reservoirLevelHighlightState.rawValue
+         }
+@@ -97,7 +101,7 @@ internal class OmniHUDProvider: NSObject, HUDProvider {
+ 
+         if let lastStatusDate = rawValue["lastStatusDate"] as? Date {
+             reservoirView = OmniReservoirView.instantiate()
+-            reservoirView!.update(level: reservoirLevel, at: lastStatusDate, reservoirLevelHighlightState: reservoirLevelHighlightState)
++            reservoirView!.update(level: reservoirLevel, approximateLevel: rawValue["approximateReservoirLevel"] as? Double, at: lastStatusDate, reservoirLevelHighlightState: reservoirLevelHighlightState)
+         } else {
+             reservoirView = nil
+         }
+@@ -121,7 +125,7 @@ internal class OmniHUDProvider: NSObject, HUDProvider {
+             return
+         }
+             
+-        reservoirView.update(level: pumpManager.reservoirLevel, at: lastStatusDate, reservoirLevelHighlightState: reservoirLevelHighlightState)
++        reservoirView.update(level: pumpManager.reservoirLevel, approximateLevel: pumpManager.approximateReservoirLevel, at: lastStatusDate, reservoirLevelHighlightState: reservoirLevelHighlightState)
+     }
+ }
+ 
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/ViewControllers/OmniUICoordinator.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/ViewControllers/OmniUICoordinator.swift
+index 381ad3dd165b1f72e99c2dbdb32bc526cbd1b3d1..a428dbea106066861968e1a6405dc64ae0c73cfb 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/ViewControllers/OmniUICoordinator.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/ViewControllers/OmniUICoordinator.swift
+@@ -364,6 +364,14 @@ class OmniUICoordinator: UINavigationController, PumpManagerOnboarding, Completi
+                     }
+                     self?.pumpManager.updateExpirationReminder(intervalBeforeExpiration, completion: completion)
+                 },
++                reservoirFillAmount: Int(pumpManager.reservoirFillAmount ?? 0),
++                defaultReservoirFillAmount: Int(pumpManager.defaultReservoirFillAmount ?? 0),
++                onSaveReservoirFillAmount: { [weak self] newValue in
++                    self?.pumpManager.reservoirFillAmount = newValue > 0 ? Double(newValue) : nil
++                },
++                onSaveDefaultReservoirFillAmount: { [weak self] newValue in
++                    self?.pumpManager.defaultReservoirFillAmount = newValue > 0 ? Double(newValue) : nil
++                },
+                 didFinish: { [weak self] in
+                     self?.stepFinished()
+                 },
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/ViewModels/OmniSettingsViewModel.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/ViewModels/OmniSettingsViewModel.swift
+index c49c3a82eaabf2dd9b5dc35ca146aa154a95593d..379a07dfea57b206927a7f30c6291568150e709d 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/ViewModels/OmniSettingsViewModel.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/ViewModels/OmniSettingsViewModel.swift
+@@ -110,6 +110,15 @@ class OmniSettingsViewModel: ObservableObject {
+     // Default low reservoir alert value for new pods
+     @Published var defaultLowReservoirAlertValue: Int
+ 
++    // Units the current pod was filled with, 0 when not set
++    @Published var reservoirFillAmount: Int
++
++    // Fill amount to use when pairing a new pod, 0 when not set
++    @Published var defaultReservoirFillAmount: Int
++
++    // Approximate insulin left while the pod reads 50+ U, nil when not available
++    @Published var approximateReservoirLevel: Double?
++
+     @Published var basalDeliveryState: PumpManagerStatus.BasalDeliveryState?
+ 
+     @Published var basalDeliveryRate: Double?
+@@ -279,6 +288,9 @@ class OmniSettingsViewModel: ObservableObject {
+         expirationReminderDefault = Int(pumpManager.defaultExpirationReminderOffset.hours)
+         lowReservoirAlertValue = Int(pumpManager.state.lowReservoirReminderValue)
+         defaultLowReservoirAlertValue = Int(pumpManager.state.defaultLowReservoirReminderValue)
++        reservoirFillAmount = Int(pumpManager.reservoirFillAmount ?? 0)
++        defaultReservoirFillAmount = Int(pumpManager.defaultReservoirFillAmount ?? 0)
++        approximateReservoirLevel = pumpManager.approximateReservoirLevel
+         podCommState = pumpManager.podCommState
+         beepPreference = pumpManager.beepPreference
+         silencePodPreference = pumpManager.silencePod ? .enabled : .disabled
+@@ -398,6 +410,17 @@ class OmniSettingsViewModel: ObservableObject {
+         }
+     }
+ 
++    func saveReservoirFillAmount(_ selectedValue: Int) {
++        pumpManager.reservoirFillAmount = selectedValue > 0 ? Double(selectedValue) : nil
++        reservoirFillAmount = selectedValue
++        approximateReservoirLevel = pumpManager.approximateReservoirLevel
++    }
++
++    func saveDefaultReservoirFillAmount(_ selectedValue: Int) {
++        pumpManager.defaultReservoirFillAmount = selectedValue > 0 ? Double(selectedValue) : nil
++        defaultReservoirFillAmount = selectedValue
++    }
++
+     func playTestBeeps() async throws {
+         try await pumpManager.playTestBeeps()
+     }
+@@ -489,9 +512,15 @@ class OmniSettingsViewModel: ObservableObject {
+         }
+     }
+ 
+-    func reservoirText(for level: ReservoirLevel) -> String {
++    func reservoirText(for level: ReservoirLevel, approximateLevel: Double? = nil) -> String {
+         switch level {
+         case .aboveThreshold:
++            if let approximateLevel {
++                // "~" marks the amount as approximated from the fill amount
++                let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: approximateLevel)
++                return String(format: LocalizedString("~%1$@", comment: "Format string for approximate reservoir level while the pod reads 50+ U. (1: approximate reservoir level with units)"),
++                              reservoirVolumeFormatter.string(from: quantity) ?? "")
++            }
+             let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: Pod.maximumReservoirReading)
+             let thresholdString = reservoirVolumeFormatter.string(from: quantity, includeUnit: false) ?? ""
+             let unitString = reservoirVolumeFormatter.localizedUnitStringWithPlurality(forValue: Pod.maximumReservoirReading, avoidLineBreaking: true)
+@@ -503,6 +532,16 @@ class OmniSettingsViewModel: ObservableObject {
+         }
+     }
+ 
++    /// VoiceOver text for the reservoir level, with the "~" of an approximate level spoken as a word
++    func spokenReservoirText(for level: ReservoirLevel, approximateLevel: Double? = nil) -> String {
++        if case .aboveThreshold = level, let approximateLevel {
++            let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: approximateLevel)
++            return String(format: LocalizedString("About %1$@", comment: "Accessibility format string for approximate reservoir level (1: approximate reservoir level with units)"),
++                          reservoirVolumeFormatter.string(from: quantity) ?? "")
++        }
++        return reservoirText(for: level)
++    }
++
+     var suspendResumeActionText: String {
+         let defaultText = LocalizedString("Suspend Insulin Delivery", comment: "Text for suspend resume button when insulin delivery active")
+ 
+@@ -585,6 +624,8 @@ extension OmniSettingsViewModel: PodStateObserver {
+         lifeState = self.pumpManager.lifeState
+         basalDeliveryRate = self.pumpManager.basalDeliveryRate
+         reservoirLevel = self.pumpManager.reservoirLevel
++        approximateReservoirLevel = self.pumpManager.approximateReservoirLevel
++        reservoirFillAmount = Int(self.pumpManager.reservoirFillAmount ?? 0)
+         activatedAt = state?.activatedAt
+         expiresAt = state?.expiresAt
+         reservoirLevelHighlightState = self.pumpManager.reservoirLevelHighlightState
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/DesignElements/RoundedCard.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/DesignElements/RoundedCard.swift
+index e501656e5a45bd495c94a0f26d7191a78e695e91..6d7fb1161ad9c404b595550ebdf238a613d048d7 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/DesignElements/RoundedCard.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/DesignElements/RoundedCard.swift
+@@ -41,12 +41,14 @@ struct RoundedCardFooter: View {
+ struct RoundedCardValueRow: View {
+     var label: String
+     var value: String
++    var spokenValue: String? // VoiceOver text for the value, when it differs from what's shown
+     var highlightValue: Bool
+     var disclosure: Bool
+ 
+-    init(label: String, value: String, highlightValue: Bool = false, disclosure: Bool = false) {
++    init(label: String, value: String, spokenValue: String? = nil, highlightValue: Bool = false, disclosure: Bool = false) {
+         self.label = label
+         self.value = value
++        self.spokenValue = spokenValue
+         self.highlightValue = highlightValue
+         self.disclosure = disclosure
+     }
+@@ -60,6 +62,7 @@ struct RoundedCardValueRow: View {
+             Text(value)
+                 .fixedSize(horizontal: true, vertical: true)
+                 .foregroundColor(highlightValue ? .accentColor : .secondary)
++                .accessibilityLabel(spokenValue ?? value)
+             if disclosure {
+                 Image(systemName: "chevron.right")
+                     .imageScale(.small)
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniReservoirView.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniReservoirView.swift
+index e3f0ec09b1287fcc62712d9bb3eca5e82243d19f..98cdc484b4bc71119a2ee096a7d2a10b8c305bfd 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniReservoirView.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniReservoirView.swift
+@@ -39,6 +39,7 @@ final class OmniReservoirView: LevelHUDView, NibLoadable {
+     }
+ 
+     private var reservoirLevel: ReservoirLevel?
++    private var approximateReservoirLevel: Double?
+     private var lastUpdateDate: Date?
+     private var reservoirLevelHighlightState = ReservoirLevelHighlightState.normal
+ 
+@@ -86,10 +87,17 @@ final class OmniReservoirView: LevelHUDView, NibLoadable {
+             switch reservoirLevel {
+             case .aboveThreshold:
+                 level = nil
+-                volumeLabel.isHidden = true
+-                if let units = numberFormatter.string(from: Pod.maximumReservoirReading) {
+-                    volumeLabel.text = String(format: LocalizedString("%@+ U", comment: "Format string for reservoir volume when above maximum reading. (1: The maximum reading)"), units)
+-                    accessibilityValue = String(format: LocalizedString("Greater than %1$@ units remaining at %2$@", comment: "Accessibility format string for (1: localized volume)(2: time)"), units, time)
++                if let approximateReservoirLevel = approximateReservoirLevel, let units = numberFormatter.string(from: approximateReservoirLevel) {
++                    // "~" marks the volume as approximated from the fill amount
++                    volumeLabel.isHidden = false
++                    volumeLabel.text = String(format: LocalizedString("~%@U", comment: "Format string for approximate reservoir volume while the pod reads 50+ U. (1: The localized volume)"), units)
++                    accessibilityValue = String(format: LocalizedString("About %1$@ units remaining at %2$@", comment: "Accessibility format string for approximate reservoir volume (1: localized volume)(2: time)"), units, time)
++                } else {
++                    volumeLabel.isHidden = true
++                    if let units = numberFormatter.string(from: Pod.maximumReservoirReading) {
++                        volumeLabel.text = String(format: LocalizedString("%@+ U", comment: "Format string for reservoir volume when above maximum reading. (1: The maximum reading)"), units)
++                        accessibilityValue = String(format: LocalizedString("Greater than %1$@ units remaining at %2$@", comment: "Accessibility format string for (1: localized volume)(2: time)"), units, time)
++                    }
+                 }
+             case .valid(let value):
+                 level = reservoirLevel.percentage
+@@ -119,8 +127,9 @@ final class OmniReservoirView: LevelHUDView, NibLoadable {
+         })
+     }
+     
+-    func update(level: ReservoirLevel?, at date: Date, reservoirLevelHighlightState: ReservoirLevelHighlightState) {
++    func update(level: ReservoirLevel?, approximateLevel: Double? = nil, at date: Date, reservoirLevelHighlightState: ReservoirLevelHighlightState) {
+         self.reservoirLevel = level
++        self.approximateReservoirLevel = approximateLevel
+         self.lastUpdateDate = date
+         self.reservoirLevelHighlightState = reservoirLevelHighlightState
+         updateViews()
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniSettingsView.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniSettingsView.swift
+index ff46c3cc1e5a3d38a1cc04fb1d8dda672a20283e..b9c40e7d857152daa6655d40fce25d27cb04f199 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniSettingsView.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/OmniSettingsView.swift
+@@ -189,10 +189,11 @@ struct OmniSettingsView: View  {
+                     Text(podError).fontWeight(.bold)
+                 } else if let reservoirLevel = viewModel.reservoirLevel, let reservoirLevelHighlightState = viewModel.reservoirLevelHighlightState {
+                     reservoir(filledPercent: CGFloat(reservoirLevel.percentage), fillColor: reservoirColor(for: reservoirLevelHighlightState))
+-                    Text(viewModel.reservoirText(for: reservoirLevel))
++                    Text(viewModel.reservoirText(for: reservoirLevel, approximateLevel: viewModel.approximateReservoirLevel))
+                         .font(.system(size: 28))
+                         .fontWeight(.heavy)
+                         .fixedSize()
++                        .accessibilityLabel(viewModel.spokenReservoirText(for: reservoirLevel, approximateLevel: viewModel.approximateReservoirLevel))
+                 } else {
+                     Image(systemName: "exclamationmark.circle.fill")
+                         .font(.system(size: 34))
+@@ -619,6 +620,26 @@ struct OmniSettingsView: View  {
+                         }
+                     }
+                 }
++
++                NavigationLink(destination:
++                                ReservoirFillAmountView(
++                                    reservoirFillAmount: viewModel.reservoirFillAmount,
++                                    defaultReservoirFillAmount: viewModel.defaultReservoirFillAmount,
++                                    hasActivePod: viewModel.podOk,
++                                    onSaveReservoirFillAmount: viewModel.saveReservoirFillAmount,
++                                    onSaveDefaultReservoirFillAmount: viewModel.saveDefaultReservoirFillAmount)
++                               )
++                {
++                    let fillAmount = viewModel.noPod ? viewModel.defaultReservoirFillAmount : viewModel.reservoirFillAmount
++                    HStack {
++                        FrameworkLocalText("Reservoir Fill Amount", comment: "Text for Reservoir Fill Amount navigation link")
++                            .foregroundColor(Color.primary)
++                        Spacer()
++                        Text(formatReservoirFillAmount(fillAmount))
++                            .foregroundColor(.secondary)
++                            .accessibilityLabel(spokenReservoirFillAmount(fillAmount))
++                    }
++                }
+             }
+ 
+             Section() {
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/ReservoirFillAmountView.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/ReservoirFillAmountView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..aa46ea6386eebe53f5e230e070f81bcc5312ad38
+--- /dev/null
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/ReservoirFillAmountView.swift
+@@ -0,0 +1,193 @@
++//
++//  ReservoirFillAmountView.swift
++//  OmnipodKit
++//
++//  Copyright © 2026 LoopKit Authors. All rights reserved.
++//
++
++import SwiftUI
++import LoopKitUI
++
++/// Fill amounts used to show an approximate reservoir level while the pod reads 50+ U:
++/// one for the current pod and a default copied to each new pod when pairing.
++struct ReservoirFillAmountView: View {
++
++    var reservoirFillAmount: Int // 0 when not set
++
++    var defaultReservoirFillAmount: Int // 0 when not set
++
++    let hasActivePod: Bool
++
++    var onSaveReservoirFillAmount: ((_ selectedValue: Int) -> Void)?
++
++    var onSaveDefaultReservoirFillAmount: ((_ selectedValue: Int) -> Void)?
++
++    @State private var currentPodEditIsShown: Bool = false
++
++    @State private var defaultEditIsShown: Bool = false
++
++    var body: some View {
++        RoundedCardScrollView {
++            RoundedCard {
++                Text(LocalizedString("Reservoir fill amounts are optional. They let an approximate reservoir level be shown until the reservoir drops to 50 U and the Pod starts reporting the amount. Approximate levels are for display only and are never used for dosing or alerts.", comment: "Description text for the reservoir fill amounts"))
++                    .fixedSize(horizontal: false, vertical: true)
++            }
++
++            if hasActivePod {
++                RoundedCard(
++                    footer: LocalizedString("Fill amount for the current Pod.", comment: "Footer text for the current Pod reservoir fill amount row")
++                ) {
++                    NavigationLink(
++                        destination: ReservoirFillAmountPicker(
++                            setDefault: false,
++                            initialValue: reservoirFillAmount,
++                            onSave: onSaveReservoirFillAmount,
++                            onFinish: { currentPodEditIsShown = false }
++                        ),
++                        isActive: $currentPodEditIsShown
++                    ) {
++                        RoundedCardValueRow(
++                            label: LocalizedString("Current Pod", comment: "Label for the current Pod reservoir fill amount row"),
++                            value: formatReservoirFillAmount(reservoirFillAmount),
++                            spokenValue: spokenReservoirFillAmount(reservoirFillAmount),
++                            highlightValue: false,
++                            disclosure: true
++                        )
++                    }
++                }
++            }
++
++            RoundedCard(
++                footer: LocalizedString("The default fill amount to configure when pairing a new Pod.", comment: "Footer text for the default reservoir fill amount row")
++            ) {
++                NavigationLink(
++                    destination: ReservoirFillAmountPicker(
++                        setDefault: true,
++                        initialValue: defaultReservoirFillAmount,
++                        onSave: onSaveDefaultReservoirFillAmount,
++                        onFinish: { defaultEditIsShown = false }
++                    ),
++                    isActive: $defaultEditIsShown
++                ) {
++                    RoundedCardValueRow(
++                        label: LocalizedString("Default Fill Amount", comment: "Label for the default reservoir fill amount row"),
++                        value: formatReservoirFillAmount(defaultReservoirFillAmount),
++                        spokenValue: spokenReservoirFillAmount(defaultReservoirFillAmount),
++                        highlightValue: false,
++                        disclosure: true
++                    )
++                }
++            }
++        }
++        .navigationTitle(
++            LocalizedString("Reservoir Fill Amount", comment: "navigation title for reservoir fill amount settings")
++        )
++        .navigationBarTitleDisplayMode(.inline)
++    }
++}
++
++/// Picks a fill amount, or none, for the current pod or for new pods.
++struct ReservoirFillAmountPicker: View {
++    /// 0 for not set, then the amounts a pod can be filled with
++    private static let allowedValues = [0] + ReservoirEstimate.allowedFillAmounts
++
++    private let initialValue: Int
++    private let title: String
++    private let prompt: String
++
++    var onSave: ((_ selectedValue: Int) -> Void)?
++    var onFinish: (() -> Void)?
++
++    @State private var selectedValue: Int
++
++    init(
++        setDefault: Bool,
++        initialValue: Int,
++        onSave: ((_ selectedValue: Int) -> Void)? = nil,
++        onFinish: (() -> Void)? = nil
++    ) {
++        let value = Self.allowedValues.contains(initialValue) ? initialValue : 0
++        self.initialValue = value
++        self._selectedValue = State(initialValue: value)
++        self.onSave = onSave
++        self.onFinish = onFinish
++
++        if setDefault {
++            self.title = LocalizedString("Default Fill Amount", comment: "Title for the default reservoir fill amount picker")
++            self.prompt = LocalizedString("Set the amount of insulin you usually fill a new Pod with. It is configured for each Pod you pair, to show an approximate reservoir level while the Pod reads 50+ U.\n\nChoose — to show 50+ U.", comment: "Description text for the default reservoir fill amount picker")
++        } else {
++            self.title = LocalizedString("Current Pod Fill Amount", comment: "Title for the current Pod reservoir fill amount picker")
++            self.prompt = LocalizedString("Set the amount of insulin the current Pod was filled with, to show an approximate reservoir level while the Pod reads 50+ U.\n\nChoose — to show 50+ U.", comment: "Description text for the current Pod reservoir fill amount picker")
++        }
++    }
++
++    var body: some View {
++        GuidePage(content: {
++            VStack(alignment: .leading, spacing: 8) {
++                Text(prompt)
++                    .accessibilityLabel(prompt.replacingOccurrences(of: "—", with: spokenReservoirFillAmount(0)))
++                Divider()
++                HStack {
++                    Text(title)
++                    Spacer()
++                    Text(formatReservoirFillAmount(selectedValue))
++                        .accessibilityLabel(spokenReservoirFillAmount(selectedValue))
++                }
++                picker
++            }
++        }) {
++            VStack {
++                Button(action: saveTapped) {
++                    Text(LocalizedString("Save", comment: "button title for saving the reservoir fill amount"))
++                        .actionButtonStyle()
++                        .padding()
++                }
++                .disabled(selectedValue == initialValue)
++            }
++        }
++        .navigationTitle(title)
++        .navigationBarTitleDisplayMode(.automatic)
++    }
++
++    private var picker: some View {
++        Picker(String(""), selection: $selectedValue) {
++            ForEach(Self.allowedValues, id: \.self) { value in
++                Text(formatReservoirFillAmount(value))
++                    .accessibilityLabel(spokenReservoirFillAmount(value))
++            }
++        }.pickerStyle(WheelPickerStyle())
++    }
++
++    private func saveTapped() {
++        onSave?(selectedValue)
++        onFinish?()
++    }
++}
++
++// Display a 0 reservoir fill amount as not set
++func formatReservoirFillAmount(_ value: Int) -> String {
++    if value == 0 {
++        return "—"
++    }
++    return String(format: LocalizedString("%1$@ U", comment: "Format string for a reservoir fill amount (1: number of units)"), String(value))
++}
++
++// VoiceOver text for a reservoir fill amount, since a dash isn't spoken in a useful way
++func spokenReservoirFillAmount(_ value: Int) -> String {
++    if value == 0 {
++        return LocalizedString("Not set", comment: "Accessibility text when no reservoir fill amount is set")
++    }
++    return formatReservoirFillAmount(value)
++}
++
++struct ReservoirFillAmountView_Previews: PreviewProvider {
++    static var previews: some View {
++        NavigationView {
++            ReservoirFillAmountView(
++                reservoirFillAmount: 180,
++                defaultReservoirFillAmount: 200,
++                hasActivePod: true
++            )
++        }
++    }
++}
+diff --git a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/SetupCompleteView.swift b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/SetupCompleteView.swift
+index 14577d78c264f4d798cbd9d91e7d69d4625460ec..e635df8158fccc9a4836c888e9d50beebc0d9836 100644
+--- a/OmnipodKit/OmnipodKit/PumpManagerUI/Views/SetupCompleteView.swift
++++ b/OmnipodKit/OmnipodKit/PumpManagerUI/Views/SetupCompleteView.swift
+@@ -18,6 +18,8 @@ struct SetupCompleteView: View {
+ 
+     
+     private var onSaveScheduledExpirationReminder: ((_ selectedDate: Date?, _ completion: @escaping (_ error: Error?) -> Void) -> Void)?
++    private var onSaveReservoirFillAmount: ((_ selectedValue: Int) -> Void)?
++    private var onSaveDefaultReservoirFillAmount: ((_ selectedValue: Int) -> Void)?
+     private var didFinish: () -> Void
+     private var didRequestDeactivation: () -> Void
+     private var dateFormatter: DateFormatter
+@@ -26,14 +28,22 @@ struct SetupCompleteView: View {
+ 
+     @State private var scheduleReminderDateEditViewIsShown: Bool = false
+ 
++    @State private var reservoirFillAmount: Int // 0 when not set
++
++    @State private var defaultReservoirFillAmount: Int // 0 when not set
++
+     var allowedDates: [Date]
+ 
+-    init(scheduledReminderDate: Date?, dateFormatter: DateFormatter, allowedDates: [Date], onSaveScheduledExpirationReminder: ((_ selectedDate: Date?, _ completion: @escaping (_ error: Error?) -> Void) -> Void)?, didFinish: @escaping () -> Void, didRequestDeactivation: @escaping () -> Void)
++    init(scheduledReminderDate: Date?, dateFormatter: DateFormatter, allowedDates: [Date], onSaveScheduledExpirationReminder: ((_ selectedDate: Date?, _ completion: @escaping (_ error: Error?) -> Void) -> Void)?, reservoirFillAmount: Int, defaultReservoirFillAmount: Int, onSaveReservoirFillAmount: ((_ selectedValue: Int) -> Void)?, onSaveDefaultReservoirFillAmount: ((_ selectedValue: Int) -> Void)?, didFinish: @escaping () -> Void, didRequestDeactivation: @escaping () -> Void)
+     {
+         self._scheduledReminderDate = State(initialValue: scheduledReminderDate)
+         self.dateFormatter = dateFormatter
+         self.allowedDates = allowedDates
+         self.onSaveScheduledExpirationReminder = onSaveScheduledExpirationReminder
++        self._reservoirFillAmount = State(initialValue: reservoirFillAmount)
++        self._defaultReservoirFillAmount = State(initialValue: defaultReservoirFillAmount)
++        self.onSaveReservoirFillAmount = onSaveReservoirFillAmount
++        self.onSaveDefaultReservoirFillAmount = onSaveDefaultReservoirFillAmount
+         self.didFinish = didFinish
+         self.didRequestDeactivation = didRequestDeactivation
+     }
+@@ -74,6 +84,29 @@ struct SetupCompleteView: View {
+             }
+             .padding(.bottom, 8)
+             .accessibility(sortPriority: 1)
++
++            // A separate list row, since tapping a row opens every NavigationLink in it
++            NavigationLink(
++                destination: ReservoirFillAmountView(
++                    reservoirFillAmount: reservoirFillAmount,
++                    defaultReservoirFillAmount: defaultReservoirFillAmount,
++                    hasActivePod: true,
++                    onSaveReservoirFillAmount: { newValue in
++                        onSaveReservoirFillAmount?(newValue)
++                        reservoirFillAmount = newValue
++                    },
++                    onSaveDefaultReservoirFillAmount: { newValue in
++                        onSaveDefaultReservoirFillAmount?(newValue)
++                        defaultReservoirFillAmount = newValue
++                    })
++            ) {
++                RoundedCardValueRow(
++                    label: LocalizedString("Reservoir Fill Amount", comment: "Label for reservoir fill amount row on SetupCompleteView"),
++                    value: formatReservoirFillAmount(reservoirFillAmount),
++                    spokenValue: spokenReservoirFillAmount(reservoirFillAmount),
++                    highlightValue: false
++                )
++            }
+         }) {
+             Button(action: {
+                 didFinish()
+@@ -106,6 +139,10 @@ struct SetupCompleteView_Previews: PreviewProvider {
+             allowedDates: [Date()],
+             onSaveScheduledExpirationReminder: { (date, completion) in
+             },
++            reservoirFillAmount: 150,
++            defaultReservoirFillAmount: 200,
++            onSaveReservoirFillAmount: { _ in },
++            onSaveDefaultReservoirFillAmount: { _ in },
+             didFinish: {
+             },
+             didRequestDeactivation: {
