@@ -1,105 +1,129 @@
 # my-dev: Trio `dev` + my patches under test
 
-`my-dev` is my personal build branch: a recent copy of [nightscout/Trio `dev`](https://github.com/nightscout/Trio/tree/dev) with the patches I'm testing or trying to upstream merged on top. I build and run it on my phone.
+`my-dev` is my personal build branch: [nightscout/Trio `dev`](https://github.com/nightscout/Trio/tree/dev), plus a set of patch files I apply right before building. I build and run it on my phone.
 
-- **Never open an upstream PR from this branch.** Each patch lives on its own branch, which is what gets upstreamed.
-- This file and the `sync-my-dev` skill (`.claude/skills/sync-my-dev/`) exist only on `my-dev`. Keep them out of patch branches.
-- Submodule patches are tracked here too. Their repos have no copy of this file.
+**The source on this branch is exactly `dev`.** The only things ever committed here are:
 
-**Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the full diff in one place.
+- the patch files in `patches/`,
+- this tracker, and
+- the scaffolding: `scripts/my-dev-patches.sh` and the `sync-my-dev` skill (`.claude/skills/sync-my-dev/`).
+
+Never commit an applied patch, a changed submodule pin or a changed `.gitmodules`. `scripts/my-dev-patches.sh verify` checks this. Never open an upstream PR from this branch.
+
+**Overview:** [ssabo/Trio#5](https://github.com/ssabo/Trio/pull/5) is a draft PR of `my-dev` against `dev`, labeled `do not merge`. It's only there to view the patches and scaffolding in one place.
 
 **Last synced with `dev`:** 2026-12-22, nightscout/Trio `dev` at `e1732d8` (APP_DEV_VERSION 1.1.0.5)
 
-## Applied patches
+## Building
 
-| ID | Repo | Patch branch (in my fork) | Base | What it does | Upstream PR | Upstream status | Depends on | Drop when | Notes |
-|---|---|---|---|---|---|---|---|---|---|
-| `omnipod-approx-reservoir` (Trio side) | Trio | [`feature/omnipod-approximate-reservoir`](https://github.com/ssabo/Trio/tree/feature/omnipod-approximate-reservoir) | `dev` | The home screen shows an estimated Omnipod reservoir level (`~145 U`) instead of `50+ U` | Not opened yet | Waits on OmnipodKit#217 | `omnipod-approx-reservoir` (OmnipodKit side) | The upstream Trio PR is merged into `dev` | Points `.gitmodules` at the ssabo/omnipodkit fork. Squash the commits before upstreaming; the first one adds an estimator that the second one removes. Fork PR, for viewing only: [ssabo/Trio#3](https://github.com/ssabo/Trio/pull/3) |
-| `omnipod-approx-reservoir` (OmnipodKit side) | OmnipodKit (submodule) | Upstream PR: [`feat/approximate-reservoir-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-next-dev)<br>My build: [`feat/approximate-reservoir-trio-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-trio-next-dev) | Upstream PR: `next-dev` @ `7ba23cc`<br>My build: `trio-next-dev` @ `4aee9d3` | Adds a pod fill amount setting and `OmniPumpManager.approximateReservoirLevel` | [loopandlearn/OmnipodKit#217](https://github.com/loopandlearn/OmnipodKit/pull/217) (base `next-dev`) | Open, no conflicts as of 2026-12-11. The 2026-12-05 review is addressed and replied to; waiting for the reviewer | none | #217 is merged and Trio `dev` pins a commit that includes it | `my-dev` pins `2814223`: `dev`'s pin plus the same feature as #217 @ `1724a0d`, including the review changes. This build has been through a real pod change on my phone. Replaces [#213](https://github.com/loopandlearn/OmnipodKit/pull/213) (closed). |
-
-### Submodule overrides on my-dev
-
-These are the submodules that `my-dev` points somewhere other than `dev` does. Everything else matches `dev`.
-
-| Submodule | `dev` uses | `my-dev` uses | For patch |
-|---|---|---|---|
-| OmnipodKit | `loopandlearn/OmnipodKit`, `trio-next-dev` @ `4aee9d3` | `ssabo/omnipodkit`, `feat/approximate-reservoir-trio-next-dev` @ `2814223` | `omnipod-approx-reservoir` |
-
-After checking out `my-dev`, or after a merge that changes `.gitmodules`, run these so the submodule uses the fork's URL:
+On a clean checkout of `my-dev`:
 
 ```bash
-git submodule sync --recursive
+git submodule sync --recursive && git submodule update --init --recursive
 ```
 
 ```bash
-git submodule update --init --recursive
+scripts/my-dev-patches.sh apply
 ```
 
-### Retired branches
+Then build. To take the patches back out:
 
-| Branch | Why it was retired |
+```bash
+scripts/my-dev-patches.sh unapply
+```
+
+Xcode rewrites `.xcstrings` files when it builds, which stops a plain `unapply`. `unapply --force` restores every file the patches touch, discarding any other edits in them.
+
+The GitHub Actions browser build applies `patches/*` by itself.
+
+## Patches
+
+One entry per change. A change that spans repos has one part, and one patch file, per repo. All of an entry's parts are applied together.
+
+### `omnipod-approx-reservoir`
+
+The home screen shows an estimated Omnipod reservoir level (`~145 U`) instead of `50+ U`.
+
+| | OmnipodKit part | Trio part |
+|---|---|---|
+| **What it does** | Adds a pod fill amount setting and `OmniPumpManager.approximateReservoirLevel` | Shows that estimate on the home screen |
+| **Patch file** | `patches/omnipod-approx-reservoir.OmnipodKit.patch` | `patches/omnipod-approx-reservoir.Trio.patch` |
+| **Made against** | `trio-next-dev` @ `4aee9d3` (what `dev` pins) | `dev` @ `e1732d8` |
+| **Upstream branch** | [`feat/approximate-reservoir-next-dev`](https://github.com/ssabo/omnipodkit/tree/feat/approximate-reservoir-next-dev) | [`feature/omnipod-approximate-reservoir`](https://github.com/ssabo/Trio/tree/feature/omnipod-approximate-reservoir) |
+| **Upstream PR** | [loopandlearn/OmnipodKit#217](https://github.com/loopandlearn/OmnipodKit/pull/217) (base `next-dev`) | Not opened yet. Fork PR, for viewing only: [ssabo/Trio#3](https://github.com/ssabo/Trio/pull/3) |
+| **Status** | Open, no conflicts as of 2026-12-22. The 2026-12-05 review is addressed and replied to; waiting for the reviewer | Waits on OmnipodKit#217 |
+| **Matches upstream PR at** | `1724a0d` | n/a |
+| **Customized for my build** | Yes. `trio-next-dev` still has the older `ReservoirLevel` type, so `reservoirText` and `spokenReservoirText` in `OmniSettingsViewModel.swift` differ from #217 | Yes. Leaves out the upstream branch's `.gitmodules` and OmnipodKit pin changes, since the OmnipodKit patch replaces them |
+| **Depends on** | none | The OmnipodKit part |
+| **Drop when** | #217 is merged and Trio `dev` pins a commit that includes it | The Trio PR is merged into `dev` |
+
+Notes:
+
+- The same OmnipodKit code has been through a real pod change on my phone.
+- Squash the Trio commits before upstreaming; the first one adds an estimator that the second one removes.
+- #217 replaces [#213](https://github.com/loopandlearn/OmnipodKit/pull/213) (closed).
+
+### Retired
+
+| Patch or branch | Why it was retired |
 |---|---|
+| ssabo/omnipodkit `feat/approximate-reservoir-trio-next-dev` (`2814223`) | The build-only copy of the OmnipodKit patch, from when `my-dev` pinned a fork. `patches/omnipod-approx-reservoir.OmnipodKit.patch` was exported from it and replaces it. |
 | ssabo/Trio `claude/nifty-hamilton-fctxkb` (`watch-running-preset`) | Landed upstream: [nightscout/Trio#1796](https://github.com/nightscout/Trio/pull/1796) was merged into `dev` on 2026-11-30. `my-dev` now gets it from `dev`. |
-| ssabo/omnipodkit `feat/approximate-reservoir` (`a144627`) | The OmnipodKit patch written against `dev`, then merged with `next-dev`. It's replaced by `feat/approximate-reservoir-next-dev`, which has the same feature code. Keep the branch for history and don't build from it. Its upstream PR, #213, is closed. |
+| ssabo/omnipodkit `feat/approximate-reservoir` (`a144627`) | The OmnipodKit patch written against `dev`, then merged with `next-dev`. It's replaced by `feat/approximate-reservoir-next-dev`, which has the same feature code. Its upstream PR, #213, is closed. |
 
-## Why OmnipodKit has two patch branches
+## Why patch files
 
-Trio `dev` pins OmnipodKit **`trio-next-dev`**, but the upstream PR (#217) targets **`next-dev`**. The two have diverged: `trio-next-dev` has commits that aren't on `next-dev`. Merging `dev`'s pin into the #217 branch would add those commits to the upstream PR, and merging the #217 branch into my build would bring in `next-dev` changes Trio doesn't support yet. So there are two branches:
+Trio `dev` pins its own branch of some kits. OmnipodKit is pinned on `trio-next-dev`, while the upstream PR targets `next-dev`, and the two have diverged. A patch file lets my build carry a version adapted to what `dev` pins, without a second fork branch or a changed submodule pin.
 
-- **`feat/approximate-reservoir-next-dev`** is the source of truth and the #217 branch. Make every change to the patch here, through a PR against it in my fork.
-- **`feat/approximate-reservoir-trio-next-dev`** is only for my builds. It's `dev`'s pin plus the patch, with new #217 commits cherry-picked onto it. Never open an upstream PR from it, and only edit the patch there to adapt it: this branch still has the older `ReservoirLevel` type, so `reservoirText` and `spokenReservoirText` in `OmniSettingsViewModel.swift` differ from #217.
+**The upstream PR branch is the source of truth.** Make changes there first, then bring them into the patch file. Only edit the patch directly to adapt it to what `dev` pins, and say so in its "Customized" row.
 
-Rule for submodule patches: base the patch on the branch upstream wants. Add a build branch only when Trio `dev` pins a commit that the upstream PR's base doesn't contain.
+## Patch files
 
-## Adding a patch
+- They sit directly in `patches/` (no subfolders) and are named `<id>.<repo>.patch`. They apply in filename order.
+- Paths are relative to the Trio repo root, for submodules too (`OmnipodKit/...`). That's what lets the browser build apply them.
+- The lines at the top record what the patch was exported from. `git apply` ignores them.
 
-1. Make a branch for the patch from current `dev`, or from the branch Trio `dev` pins for a submodule, in my fork.
-2. For a submodule patch: push the branch to my fork of the submodule. On the Trio patch branch, point `.gitmodules` at the fork with `branch = <patch branch>`, and commit the new pin.
-3. Merge it into `my-dev` with a merge commit, so each patch is one revertible unit:
+### Adding a patch, or updating one from its PR
+
+If the PR's branch is based on what `dev` has or pins, export it directly. `<base>` is the commit the branch forked from:
+
+```bash
+scripts/my-dev-patches.sh export <id>.<repo>.patch <repo dir, or "."> <base> <head>
+```
+
+If it isn't, as with OmnipodKit#217, adapt it in a clean checkout:
+
+1. Get the PR's change onto the pinned commit. In the submodule, run `git cherry-pick -n <commits>`, or for an existing patch, `git apply --3way -p2 ../patches/<file>`.
+2. Fix conflicts, and make it build.
+3. Export the working tree. For a submodule the base is `HEAD`:
 
    ```bash
-   git switch my-dev && git merge --no-ff -m "Patch: <id> (<branch>)" <branch>
+   scripts/my-dev-patches.sh export <id>.OmnipodKit.patch OmnipodKit HEAD
    ```
 
-4. Add a row to the table above, and a submodule override row if needed.
+4. Put the checkout back to clean, then run `scripts/my-dev-patches.sh check`.
+
+An export of the working tree contains everything changed in that repo, so have only that one patch applied there.
+
+Then update the patch's entry above, and commit the patch file and this file together.
+
+### Removing a patch
+
+Delete its files from `patches/` and move its entry to Retired.
 
 ## Merging a newer dev into my-dev
 
-In Claude Code, the `sync-my-dev` skill (`/sync-my-dev`) does the basic version of this: it merges `dev`, retires patches that landed upstream, and updates **Last synced**. It doesn't update patch branches or submodule patch pins. It reports when those need work.
+In Claude Code, use the `sync-my-dev` skill (`/sync-my-dev`). By hand:
 
-`rerere` is enabled in this clone (`git config rerere.enabled true`), so a conflict resolved once is reused on later merges.
+1. `git fetch upstream && git merge upstream/dev`. This shouldn't conflict, because `my-dev` doesn't change any of `dev`'s files.
+2. Remove patches that landed upstream.
+3. Update the submodules, then run `scripts/my-dev-patches.sh check`. If a patch no longer applies, adapt it as described above.
+4. Run `scripts/my-dev-patches.sh verify`, update **Last synced**, commit, and push.
+5. Apply, build, and run on the phone.
 
-1. Fetch:
-
-   ```bash
-   git fetch upstream && git -C OmnipodKit fetch origin && git -C OmnipodKit fetch ssabo
-   ```
-
-2. **Update the patch branches first**, so they stay upstreamable and conflicts are solved where they belong. For each Trio patch branch, run `git merge upstream/dev`, or rebase if no one else has the branch and the upstream PR isn't open yet.
-3. **Check whether `dev` moved a submodule that has a patch.** Run `git diff <last synced sha> upstream/dev -- .gitmodules OmnipodKit`. If `dev` now pins a newer OmnipodKit commit `X`:
-   - In `OmnipodKit`, on the build branch `feat/approximate-reservoir-trio-next-dev`, merge `X`, then cherry-pick any new feature commits from `feat/approximate-reservoir-next-dev` (not its merges from `next-dev`). Push it to the fork. Don't merge `X` into the #217 branch, or the #217 branch into this one.
-   - On `my-dev`, pin the new build branch commit, and keep the fork URL in `.gitmodules`.
-4. Merge into `my-dev`:
-
-   ```bash
-   git switch my-dev && git merge upstream/dev
-   ```
-
-   Then merge each updated patch branch. Expected conflict spots:
-   - **`.gitmodules` / the `OmnipodKit` gitlink:** always keep the fork URL and the patch branch's pin, unless the patch has landed upstream (see the next step).
-   - **`Localizable.xcstrings`:** keep both sides' keys.
-5. **Patches that landed upstream:** when `dev` contains a patch, merging `dev` brings it in. Delete its row, and move it to Retired. For a submodule patch, also restore the loopandlearn URL and branch in `.gitmodules`, and take `dev`'s pin.
-6. Run `git submodule sync --recursive && git submodule update --init --recursive`, then build, run on the phone, update **Last synced** at the top, and push.
-
-### Removing a patch without waiting for upstream
-
-```bash
-git revert -m 1 <the "Patch: ..." merge commit>
-```
-
-To bring it back later, revert that revert. Merging the branch again won't reapply the changes git already considers merged.
+A patch can apply cleanly and still not compile, so only a build proves it.
 
 ## Local setup notes
 
-- `origin` is `ssabo/Trio`, and `upstream` is `nightscout/Trio`. Inside `OmnipodKit`, `origin` is loopandlearn and `ssabo` is my fork.
-- Xcode rewrites `*.xcscheme` and `*.xcstrings` when it builds. Don't commit those changes to `my-dev` or to patch branches.
+- `origin` is `ssabo/Trio`, and `upstream` is `nightscout/Trio`.
+- Xcode rewrites `*.xcscheme` and `*.xcstrings` when it builds. Don't commit those changes.

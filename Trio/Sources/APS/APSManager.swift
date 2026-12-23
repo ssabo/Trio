@@ -25,7 +25,6 @@ protocol APSManager {
     var bolusProgress: CurrentValueSubject<Decimal?, Never> { get }
     var pumpExpiresAtDate: CurrentValueSubject<Date?, Never> { get }
     var pumpActivatedAtDate: CurrentValueSubject<Date?, Never> { get }
-    var approximateReservoir: CurrentValueSubject<Decimal?, Never> { get }
     var isManualTempBasal: Bool { get }
     var isSuspended: Bool { get }
     /// Runs a determination outside the loop, after a treatment or adjustment changed what the
@@ -233,10 +232,6 @@ final class BaseAPSManager: APSManager, Injectable {
 
     var pumpActivatedAtDate: CurrentValueSubject<Date?, Never> {
         deviceDataManager.pumpActivatedAtDate
-    }
-
-    var approximateReservoir: CurrentValueSubject<Decimal?, Never> {
-        deviceDataManager.approximateReservoir
     }
 
     var settings: TrioSettings {
